@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.qin.switch705.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.qin.switch705.domain.userMessage">
+        <id column="Id" property="user_Id" jdbcType="INTEGER" />
+        <result column="user_name" property="UserName" jdbcType="VARCHAR" />
+        <result column="phoneNumber" property="phoneNumber" jdbcType="VARCHAR" />
+        <result column="code" property="code" jdbcType="VARCHAR" />
+    </resultMap>
+
+
+    <select id="selectByPhoneNumber" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        Id,
+        user_name,
+        phoneNumber,
+        control
+        FROM
+        tb_userMessage
+        WHERE
+        phoneNumber = #{phoneNumber,jdbcType=VARCHAR}
+    </select>
+
+</mapper>
